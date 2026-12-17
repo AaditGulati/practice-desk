@@ -1,0 +1,273 @@
+{
+  "run_at": "2026-12-17T17:20:14.624125+00:00",
+  "base": "http://127.0.0.1:8000",
+  "passed": 53,
+  "total": 53,
+  "results": [
+    {
+      "check": "health",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "unauthenticated request rejected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "Juniper: three suppliers mapped to items",
+      "result": "PASS",
+      "detail": "Steel stock: supplied by Northforge Steelworks (invoice NST-441, 01_steel_tax_invoice.pdf). Timber: supplied by Cedarline Timber Company (invoice CT-205, 02_timber_handwritten_scan.pdf). Safety shoes: supplied by Dockstep Industrial Footwear (invoice DS-119, 03_safety_footwear_invoice.pdf). The invoice DS-119 names Lockstep Footwear Works as manufacturer; Dockstep Industrial Footwear is the billing supplier. GSTIN listed for the timber supplier (Cedarline Timber Company): 05DEMOX0205T1ZX (OCR read OS5DEMOX0205T1ZXX, OSDEMOX0205T1ZX, O5DEMOX0205T1ZX; normalized to the GSTIN character layout \u2014 v"
+    },
+    {
+      "check": "Juniper: manufacturer distractor not reported as supplier",
+      "result": "PASS",
+      "detail": "Steel stock: supplied by Northforge Steelworks (invoice NST-441, 01_steel_tax_invoice.pdf). Timber: supplied by Cedarline Timber Company (invoice CT-205, 02_timber_handwritten_scan.pdf). Safety shoes: supplied by Dockstep Industrial Footwear (invoice DS-119, 03_safety_footwear_invoice.pdf). The invoice DS-119 names Lockstep Footwear Works as manufacturer; Dockstep Industrial Footwear is the billing supplier. GSTIN listed for the timber supplier (Cedarline Timber Company): 05DEMOX0205T1ZX (OCR read OS5DEMOX0205T1ZXX, OSDEMOX0205T1ZX, O5DEMOX0205T1ZX; normalized to the GSTIN character layout \u2014 v"
+    },
+    {
+      "check": "Juniper: timber GSTIN with OCR caveat",
+      "result": "PASS",
+      "detail": "Steel stock: supplied by Northforge Steelworks (invoice NST-441, 01_steel_tax_invoice.pdf). Timber: supplied by Cedarline Timber Company (invoice CT-205, 02_timber_handwritten_scan.pdf). Safety shoes: supplied by Dockstep Industrial Footwear (invoice DS-119, 03_safety_footwear_invoice.pdf). The invoice DS-119 names Lockstep Footwear Works as manufacturer; Dockstep Industrial Footwear is the billing supplier. GSTIN listed for the timber supplier (Cedarline Timber Company): 05DEMOX0205T1ZX (OCR read OS5DEMOX0205T1ZXX, OSDEMOX0205T1ZX, O5DEMOX0205T1ZX; normalized to the GSTIN character layout \u2014 v"
+    },
+    {
+      "check": "Juniper: citations present",
+      "result": "PASS",
+      "detail": "4 citations"
+    },
+    {
+      "check": "Meridian: distributor as supplier",
+      "result": "PASS",
+      "detail": "Steel: supplied by Rivetlane Metals Distribution (invoice RM-071, 01_steel_distributor_invoice.pdf). The invoice RM-071 names Arcbeam Rolling Works as manufacturer; Rivetlane Metals Distribution is the billing supplier. Manufacturer GSTIN for Arcbeam Rolling Works: 05DEMOX0105A1ZX (OCR read OS3DEMOX0105A1ZX, OSDEMOX0105A1ZX, OO3DEMOX0105A1ZX; normalized to the GSTIN character layout \u2014 verify on the cited page), from the GST registration record 03_manufacturer_registration_scan.pdf."
+    },
+    {
+      "check": "Meridian: manufacturer named",
+      "result": "PASS",
+      "detail": "Steel: supplied by Rivetlane Metals Distribution (invoice RM-071, 01_steel_distributor_invoice.pdf). The invoice RM-071 names Arcbeam Rolling Works as manufacturer; Rivetlane Metals Distribution is the billing supplier. Manufacturer GSTIN for Arcbeam Rolling Works: 05DEMOX0105A1ZX (OCR read OS3DEMOX0105A1ZX, OSDEMOX0105A1ZX, OO3DEMOX0105A1ZX; normalized to the GSTIN character layout \u2014 verify on the cited page), from the GST registration record 03_manufacturer_registration_scan.pdf."
+    },
+    {
+      "check": "Meridian: manufacturer GSTIN from registration",
+      "result": "PASS",
+      "detail": "Steel: supplied by Rivetlane Metals Distribution (invoice RM-071, 01_steel_distributor_invoice.pdf). The invoice RM-071 names Arcbeam Rolling Works as manufacturer; Rivetlane Metals Distribution is the billing supplier. Manufacturer GSTIN for Arcbeam Rolling Works: 05DEMOX0105A1ZX (OCR read OS3DEMOX0105A1ZX, OSDEMOX0105A1ZX, OO3DEMOX0105A1ZX; normalized to the GSTIN character layout \u2014 verify on the cited page), from the GST registration record 03_manufacturer_registration_scan.pdf."
+    },
+    {
+      "check": "Meridian: bill and registration cited separately",
+      "result": "PASS",
+      "detail": "{'03_manufacturer_registration_scan.pdf', '01_steel_distributor_invoice.pdf'}"
+    },
+    {
+      "check": "Cedar: 14 calendar days",
+      "result": "PASS",
+      "detail": "Deadline: 14 calendar days. \u201cThe parties agree that for a delayed temperature-controlled shipment, a remedy request must be received within 14 calendar days after the scheduled delivery date.\u201d (02_vendor_agreement_24_pages.pdf, page 13). \u201cThis specific rule overrides the standard shipment deadline in Section 01.\u201d The same document also states 30 calendar days on page 11 (\u201cThe parties agree that the 30-calendar-day deadline applies to standard shipments only.\u201d), which the cited clause overrides. The notice 01_cold_chain_service_notice.pdf does not set a different deadline: \u201cIt does not change o"
+    },
+    {
+      "check": "Cedar: override of general 30-day rule surfaced",
+      "result": "PASS",
+      "detail": "Deadline: 14 calendar days. \u201cThe parties agree that for a delayed temperature-controlled shipment, a remedy request must be received within 14 calendar days after the scheduled delivery date.\u201d (02_vendor_agreement_24_pages.pdf, page 13). \u201cThis specific rule overrides the standard shipment deadline in Section 01.\u201d The same document also states 30 calendar days on page 11 (\u201cThe parties agree that the 30-calendar-day deadline applies to standard shipments only.\u201d), which the cited clause overrides. The notice 01_cold_chain_service_notice.pdf does not set a different deadline: \u201cIt does not change o"
+    },
+    {
+      "check": "Cedar: notice does not set its own deadline",
+      "result": "PASS",
+      "detail": "Deadline: 14 calendar days. \u201cThe parties agree that for a delayed temperature-controlled shipment, a remedy request must be received within 14 calendar days after the scheduled delivery date.\u201d (02_vendor_agreement_24_pages.pdf, page 13). \u201cThis specific rule overrides the standard shipment deadline in Section 01.\u201d The same document also states 30 calendar days on page 11 (\u201cThe parties agree that the 30-calendar-day deadline applies to standard shipments only.\u201d), which the cited clause overrides. The notice 01_cold_chain_service_notice.pdf does not set a different deadline: \u201cIt does not change o"
+    },
+    {
+      "check": "Cedar: agreement page 13 cited",
+      "result": "PASS",
+      "detail": "[('01_cold_chain_service_notice.pdf', 1), ('02_vendor_agreement_24_pages.pdf', 11), ('02_vendor_agreement_24_pages.pdf', 13)]"
+    },
+    {
+      "check": "unsupported question returns exact not-found",
+      "result": "PASS",
+      "detail": "Not found in the indexed documents."
+    },
+    {
+      "check": "repeat question served from retrieval cache",
+      "result": "PASS",
+      "detail": "MISS -> HIT (first is HIT when the API cache is warm from a previous run)"
+    },
+    {
+      "check": "cross-firm documents list denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm document detail denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm original download denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm extraction denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm JSON export denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm page preview denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm chat sessions denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm citation link denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "cross-firm chat denied",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "unassigned accountant denied (same firm)",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "unassigned accountant denied document by id",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "client user limited to own workspace",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "client user cannot list firm staff",
+      "result": "PASS",
+      "detail": "HTTP 403"
+    },
+    {
+      "check": "client user sees only own client",
+      "result": "PASS",
+      "detail": "['Juniper Transit']"
+    },
+    {
+      "check": "sign-up grants no firm access",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "steel invoice fields",
+      "result": "PASS",
+      "detail": "{\"vendor\": \"Northforge Steelworks\", \"invoice_number\": \"NST-441\", \"invoice_date\": \"2026-12-02\", \"currency\": \"INR\", \"total\": \"112,406.80\"}"
+    },
+    {
+      "check": "steel invoice line items",
+      "result": "PASS",
+      "detail": "30 items"
+    },
+    {
+      "check": "steel invoice reconciles",
+      "result": "PASS",
+      "detail": "[{\"page\": 1, \"check\": \"page_line_items_vs_page_subtotal\", \"status\": \"ok\", \"computed\": \"55613.00\", \"reported\": \"55613.00\", \"difference\": \"0.00\"}, {\"page\": null, \"check\": \"line_items_vs_subtotal\", \"status\": \"ok\", \"computed\": \"95260.00\", \"reported\": \"95260.00\", \"difference\": \"0.00\"}, {\"page\": null, \"check\": \"subtotal_plus_tax_and_charges_vs_total\", \"status\": \"ok\", \"computed\": \"112406.80\", \"reported\": \"112406.80\", \"difference\": \"0.00\"}]"
+    },
+    {
+      "check": "transcription per page",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "scanned invoice total mismatch flagged, not corrected",
+      "result": "PASS",
+      "detail": "[{\"page\": null, \"check\": \"line_items_vs_total\", \"status\": \"mismatch\", \"computed\": \"3240.00\", \"reported\": \"3250.00\", \"difference\": \"10.00\"}]"
+    },
+    {
+      "check": "handwritten scan: uncertain regions flagged",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "handwritten scan: printed amount due vs subtotal + tax mismatch flagged, value untouched",
+      "result": "PASS",
+      "detail": "[{\"page\": 1, \"check\": \"page_line_items_vs_page_subtotal\", \"status\": \"ok\", \"computed\": \"139876.00\", \"reported\": \"139876.00\", \"difference\": \"0.00\"}, {\"page\": null, \"check\": \"line_items_vs_subtotal\", \"status\": \"ok\", \"computed\": \"232036.00\", \"reported\": \"232036.00\", \"difference\": \"0.00\"}, {\"page\": null, \"check\": \"subtotal_plus_tax_and_charges_vs_total\", \"status\": \"mismatch\", \"computed\": \"273802.48\", \"reported\": \"273877.48\", \"difference\": \"75.00\"}]"
+    },
+    {
+      "check": "single scanned page without a total: total empty, reconciliation partial",
+      "result": "PASS",
+      "detail": "partial"
+    },
+    {
+      "check": "JSON export",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "page preview image",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "citation detail has page, passage, normalized box",
+      "result": "PASS",
+      "detail": "{\"page\": 1, \"document_filename\": \"01_steel_tax_invoice.pdf\"}"
+    },
+    {
+      "check": "duplicate upload deduplicated in workspace",
+      "result": "PASS",
+      "detail": "{\"documents\": [{\"id\": \"fae8ecdd-5e87-4efa-a0d1-06c86ae45fe9\", \"firm_id\": \"bb1f56a9-c623-4376-99d4-21818ccacfcc\", \"client_workspace_id\": \"83bff1db-203e-4808-a12d-536abf185bc1\", \"original_filename\": \"01"
+    },
+    {
+      "check": "unsupported file type rejected clearly",
+      "result": "PASS",
+      "detail": "{\"documents\": [], \"errors\": [{\"filename\": \"notes.txt\", \"detail\": \"Unsupported file type: .txt\"}]}"
+    },
+    {
+      "check": "corrupted PDF failed at extraction",
+      "result": "PASS",
+      "detail": "failed / extraction / Failed to open PDF: the file is corrupted or not a readable PDF"
+    },
+    {
+      "check": "failure injection marks indexing failure",
+      "result": "PASS",
+      "detail": "failed / indexing"
+    },
+    {
+      "check": "retry accepted for failed document",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "duplicate retry rejected while queued",
+      "result": "PASS",
+      "detail": "HTTP 409"
+    },
+    {
+      "check": "chat answers while a document is processing, excluding it",
+      "result": "PASS",
+      "detail": "Not found in the indexed documents."
+    },
+    {
+      "check": "retried document returns to Ready",
+      "result": "PASS",
+      "detail": "ready"
+    },
+    {
+      "check": "invoice total answered from fields once Ready (new index revision)",
+      "result": "PASS",
+      "detail": "The total of invoice HQ-9088 (synthetic_harbor_invoice.pdf) is 9782.20."
+    },
+    {
+      "check": "metrics endpoint (development mode)",
+      "result": "PASS",
+      "detail": "{\"uptime_seconds\":12.8,\"counters\":{\"chat_messages\":7},\"queue\":{\"queue_depth\":0,\"processing\":0,\"failed\":1,\"oldest_queued_age_seconds\":null},\"cache\":{\"size\":6,\"ma"
+    },
+    {
+      "check": "metrics require authentication",
+      "result": "PASS",
+      "detail": "HTTP 401"
+    }
+  ]
+}

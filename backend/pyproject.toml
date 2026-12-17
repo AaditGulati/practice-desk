@@ -1,0 +1,14 @@
+[project]
+name = "practice-desk"
+version = "0.1.0"
+description = "Practice Desk — multi-tenant document intelligence for accountants"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110

@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: practicedesk
+      POSTGRES_PASSWORD: practicedesk
+      POSTGRES_DB: practicedesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - pd_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U practicedesk -d practicedesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    working_dir: /app/backend
+    environment:
+      ENV: ${ENV:-production}
+      DATABASE_URL: postgresql+psycopg://practicedesk:practicedesk@db:5432/practicedesk
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET (32+ random characters) in .env}
+      STORAGE_DIR: /data/storage
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8000}
+      TESSERACT_CMD: /usr/bin/tesseract
+    ports:
+      - "8000:8000"
+    volumes:
+      - pd_storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: python -m app.workers.runner
+    working_dir: /app/backend
+    environment:
+      ENV: ${ENV:-production}
+      DATABASE_URL: postgresql+psycopg://practicedesk:practicedesk@db:5432/practicedesk
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET (32+ random characters) in .env}
+      STORAGE_DIR: /data/storage
+      TESSERACT_CMD: /usr/bin/tesseract
+      WORKER_CONCURRENCY: "1"
+    volumes:
+      - pd_storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+
+volumes:
+  pd_pgdata:
+  pd_storage:

@@ -1,0 +1,52 @@
+# Secrets and env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# Storage and local data
+storage/
+data/
+*.db
+backend/storage/
+
+# Fixtures / hiring materials (redistribution unclear)
+fixtures/
+fixtures_raw/
+UBI_SDE_Dense_Demo_Fixtures_Candidate.zip
+UBI_SDE_Practice_Desk_Assignment.pdf
+**/_timber_*.png
+**/_mfr_preview.png
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Agent / local
+.agents/
+agent-transcripts/
+*.log
+evaluation/evidence/*.png
+!evaluation/evidence/.gitkeep
