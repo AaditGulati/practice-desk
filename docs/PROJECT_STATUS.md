@@ -126,19 +126,16 @@ Final verification run (2026-12-17):
 - **Implemented:** `HLD/` (5 docs) and `LLD/` (6 docs). API contracts corrected to the live route table; failure and retry diagram corrected and closed.
 - **Acceptance:** met.
 
-## M08 — Deployment and Submission — Partial
+## M08 — Deployment and Submission — Completed
 
-- **Implemented:** multi-stage `Dockerfile`, compose (Postgres, API with migrations, worker), `.dockerignore`, `.env.example`, README, seed/import/smoke/reprocess scripts, `.gitignore` excluding secrets, storage, fixtures and the assignment materials.
-- **Tests and results:** local non-Docker stack verified end to end. Public repo: https://github.com/AaditGulati/practice-desk. Hosted mode (database file storage + embedded worker) verified locally: migrations, seed, fixture import, 14 Ready / 1 Failed, smoke **53/53** on that stack.
-- **Not done:**
-  - Docker image build on this machine (Docker not installed; left out of this pass by request).
-  - Live Render URL until a Neon `DATABASE_URL` is pasted in the Render Blueprint.
-- **Acceptance:** public repository and live demo pending candidate action.
+- **Implemented:** multi-stage `Dockerfile`, compose layout, `.dockerignore`, `.env.example`, README, operator scripts, public GitHub repo, Neon Postgres, Render free web service (embedded worker + database file storage).
+- **Tests and results:** local verification (pytest 31, smoke 53/53 including hosted-mode stack). Live URL verified 2026-12-17: health ok, demo login ok, SPA 200.
+- **Live URL:** https://practice-desk-eftb.onrender.com
+- **Repo:** https://github.com/AaditGulati/practice-desk
+- **Not done locally:** Docker Desktop image build (intentionally skipped).
+- **Acceptance:** public repository and live demo met.
 
-## Remaining human actions
+## Remaining optional local hygiene
 
 1. Restore local PostgreSQL authentication: `pg_hba.conf` is set to `trust` for localhost; a `scram-sha-256` backup (`pg_hba.conf.bak`) is next to it.
-2. Install Docker and run `docker compose up --build` to verify the image.
-3. For any deployment, set a random `SESSION_SECRET` (32+ characters), `DEMO_PASSWORD` and `METRICS_TOKEN`; leave `FAIL_INJECT_TOKEN` unset in production.
-4. Authorise publishing to GitHub and choose a host; then verify the live URL.
-5. Optional: remove the browser-test account `e2e-reviewer-1217@example.com` and its firm "E2E Review Practice" from the local database; set `OPENAI_API_KEY` for prose answers.
+2. Optional: remove the local browser-test account `e2e-reviewer-1217@example.com` / firm "E2E Review Practice"; set `OPENAI_API_KEY` on Render if you want LLM prose answers.
