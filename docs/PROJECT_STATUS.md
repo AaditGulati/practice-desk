@@ -129,7 +129,7 @@ Final verification run (2026-12-17):
 ## M08 — Deployment and Submission — Partial
 
 - **Implemented:** multi-stage `Dockerfile`, compose (Postgres, API with migrations, worker), `.dockerignore`, `.env.example`, README, seed/import/smoke/reprocess scripts, `.gitignore` excluding secrets, storage, fixtures and the assignment materials.
-- **Tests and results:** local non-Docker stack verified end to end.
+- **Tests and results:** local non-Docker stack verified end to end. Local git repository created on branch `main`; staged content scanned for secrets (none found).
 - **Not done:**
   - Docker build (Docker not installed).
   - GitHub publish (needs the candidate's authorisation).

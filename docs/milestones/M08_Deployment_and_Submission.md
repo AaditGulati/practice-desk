@@ -82,7 +82,7 @@ One image for API and SPA (plus the worker command) is the simplest artifact to 
 
 - The Docker image is unverified.
 - Local file storage needs a persistent volume (compose defines `pd_storage`); production should use object storage.
-- The project folder was not yet a git repository at the time of this review.
+- The repository is local only (branch `main`, initialised 2026-12-17); there is no remote yet. Before committing, the staged files were scanned for key and password patterns (no matches) and checked to exclude `.env`, storage, fixtures and the assignment materials.
 
 ## 18. Likely interview questions
 
