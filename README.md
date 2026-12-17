@@ -148,7 +148,7 @@ Development used Cursor agent assistance for scaffolding, extraction/retrieval i
 
 **Repository:** https://github.com/AaditGulati/practice-desk
 
-**Deployed URL:** *set after Render deploy (see below)* · health: `https://<service>.onrender.com/api/health`
+**Deployed URL:** https://practice-desk-eftb.onrender.com · health: https://practice-desk-eftb.onrender.com/api/health
 
 ### Demo credentials (seeded on first boot)
 
