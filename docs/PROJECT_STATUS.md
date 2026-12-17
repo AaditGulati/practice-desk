@@ -14,7 +14,7 @@ Last updated: 2026-12-17. Every result here was executed and observed locally (W
 | M05 Frontend and User Workflows | Completed |
 | M06 Testing and Security | Completed |
 | M07 System Design Documentation | Completed |
-| M08 Deployment and Submission | Partial: public GitHub done; live Render+Neon URL pending operator paste of DATABASE_URL |
+| M08 Deployment and Submission | Completed: public GitHub + live Render (Neon Postgres) |
 
 Final verification run (2026-12-17):
 
