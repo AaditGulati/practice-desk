@@ -146,6 +146,31 @@ Development used Cursor agent assistance for scaffolding, extraction/retrieval i
 
 ## Live demo
 
-Local: http://127.0.0.1:5173 (UI) · http://127.0.0.1:8000/api/health (API)
+**Repository:** https://github.com/AaditGulati/practice-desk
 
-Deployed URL: *pending candidate hosting authorization*
+**Deployed URL:** *set after Render deploy (see below)* · health: `https://<service>.onrender.com/api/health`
+
+### Demo credentials (seeded on first boot)
+
+Password for every demo account: `PracticeDesk-Demo-2026`
+
+| Role | Email |
+|---|---|
+| Firm A owner | `owner_a@demo.practicedesk.local` |
+| Juniper accountant | `acct_juniper@demo.practicedesk.local` |
+| Meridian accountant | `acct_meridian@demo.practicedesk.local` |
+| Juniper client user | `client_juniper@demo.practicedesk.local` |
+| Firm B owner | `owner_b@demo.practicedesk.local` |
+| Cedar accountant | `acct_cedar@demo.practicedesk.local` |
+| Cedar client user | `client_cedar@demo.practicedesk.local` |
+
+Hiring fixtures are **not** preloaded (redistribution permission unclear). After login, create or open a client and upload PDFs/PNGs from the assignment ZIP; processing usually finishes in a few seconds. Free Render instances sleep after ~15 minutes idle — the first request after sleep can take about a minute.
+
+### Free deploy (Neon Postgres + Render)
+
+1. Create a free Neon project at https://console.neon.tech → **Connection Details** → copy the `postgresql://…` URI (prefer the host that contains `-pooler`).
+2. Open https://dashboard.render.com/blueprints → **New Blueprint Instance** → connect the `AaditGulati/practice-desk` repo → select `render.yaml`.
+3. When prompted for `DATABASE_URL`, paste the Neon URI (the app rewrites it to the `psycopg` driver automatically).
+4. Deploy. First build is several minutes. Confirm `GET /api/health` returns `{"status":"ok"}`, then open the service URL and log in with the credentials above.
+
+Local UI: http://127.0.0.1:5173 · API: http://127.0.0.1:8000/api/health

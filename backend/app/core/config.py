@@ -9,6 +9,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_SESSION_SECRET = "change-me-in-production-use-long-random-string"
 
+
+def normalize_database_url(url: str) -> str:
+    """Hosted Postgres providers hand out postgres:// or postgresql:// URLs; the app uses psycopg 3."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -21,6 +29,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@localhost:5432/practicedesk"
     SESSION_SECRET: str = DEFAULT_SESSION_SECRET
     STORAGE_DIR: str = str(Path(__file__).resolve().parents[2] / "storage")
+    # "local" writes under STORAGE_DIR; "database" keeps file bytes in Postgres for hosts with ephemeral disks
+    STORAGE_BACKEND: str = "local"
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
@@ -59,6 +69,21 @@ class Settings(BaseSettings):
     # Worker
     WORKER_POLL_SECONDS: float = 1.0
     WORKER_ID: str | None = None
+    # Run the job worker as a thread inside the API process (single-service hosting tiers)
+    EMBEDDED_WORKER: bool = False
+
+    @field_validator("DATABASE_URL", mode="after")
+    @classmethod
+    def _normalize_database_url(cls, v: str) -> str:
+        return normalize_database_url(v)
+
+    @field_validator("STORAGE_BACKEND", mode="after")
+    @classmethod
+    def _check_storage_backend(cls, v: str) -> str:
+        v = v.lower()
+        if v not in {"local", "database"}:
+            raise ValueError("STORAGE_BACKEND must be 'local' or 'database'")
+        return v
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod

@@ -21,7 +21,9 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY backend/ /app/backend/
+COPY scripts/seed_demo.py scripts/start.sh /app/scripts/
 COPY --from=frontend-build /fe/dist /app/backend/app/static
+RUN sed -i 's/\r$//' /app/scripts/start.sh && chmod +x /app/scripts/start.sh
 
 ENV PYTHONPATH=/app/backend
 ENV STORAGE_DIR=/data/storage
@@ -30,4 +32,4 @@ ENV TESSERACT_CMD=/usr/bin/tesseract
 WORKDIR /app/backend
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/app/scripts/start.sh"]

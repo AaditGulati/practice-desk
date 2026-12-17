@@ -19,6 +19,8 @@ engine = create_engine(
     pool_pre_ping=True,
     pool_size=5,
     max_overflow=10,
+    # Transaction-mode poolers (e.g. Neon "-pooler" hosts) cannot keep server-side prepared statements
+    connect_args={"prepare_threshold": None} if "-pooler" in settings.DATABASE_URL else {},
 )
 
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False, class_=Session)

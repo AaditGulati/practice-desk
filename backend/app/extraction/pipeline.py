@@ -91,21 +91,19 @@ def _anchor_bbox(blocks: list, *needles: Optional[str]) -> Optional[dict]:
 
 
 def process_document(db: Session, document: Document) -> PipelineResult:
-    path = storage_service.absolute_path(document.storage_key)
-    if not path.is_file():
-        raise FileNotFoundError(f"Missing storage file: {document.storage_key}")
+    content_type = document.content_type
+    if not (content_type.startswith("image/") or content_type == "application/pdf"):
+        raise ValueError(f"Unsupported content type: {content_type}")
 
     _clear_prior_extraction(db, document.id)
     result = PipelineResult()
-    content_type = document.content_type
     parse_pages: List[tuple[int, str]] = []
 
-    if content_type.startswith("image/"):
-        result = _process_image(db, document, path, result, parse_pages)
-    elif content_type == "application/pdf":
-        result = _process_pdf(db, document, path, result, parse_pages)
-    else:
-        raise ValueError(f"Unsupported content type: {content_type}")
+    with storage_service.local_copy(document.storage_key) as path:
+        if content_type.startswith("image/"):
+            result = _process_image(db, document, path, result, parse_pages)
+        else:
+            result = _process_pdf(db, document, path, result, parse_pages)
 
     parsed = invoices.parse_invoice_document(parse_pages, result.identifier_rereads)
     pages_by_number = {

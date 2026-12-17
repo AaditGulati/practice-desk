@@ -34,5 +34,5 @@ Primary source of truth: `UBI_SDE_Practice_Desk_Assignment.pdf` (4 pages). Statu
 | R24 | Repeat-query cache scoped and invalidated | Revision-keyed cache | pytest cache invalidation; smoke MISS→HIT, new revision MISS | Verified |
 | R25 | Two firms, two clients; cross-access denied | Seed script and authorization | smoke | Verified |
 | R26 | ≥6 evaluation checks plus a limitation | `evaluation/EVALUATION.md` (15 checks) | evidence JSON | Verified |
-| R27 | Public GitHub, live demo, HLD/LLD | Docs done; Docker config prepared | needs candidate authorisation and hosting | Pending |
+| R27 | Public GitHub, live demo, HLD/LLD | Public repo + `render.yaml`; HLD/LLD done | https://github.com/AaditGulati/practice-desk; live URL pending Neon→Render | Partial |
 | R28 | No credentials or private data in repo | `.gitignore`, `.dockerignore`, secret scan | scans clean | Verified |

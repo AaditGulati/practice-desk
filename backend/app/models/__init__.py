@@ -1,7 +1,7 @@
 """SQLAlchemy ORM models."""
 
 from app.models.chat import ChatMessage, ChatSession, Citation
-from app.models.document import Document, ProcessingJob, WorkspaceIndexRevision
+from app.models.document import Document, ProcessingJob, StoredFile, WorkspaceIndexRevision
 from app.models.extraction import (
     ExtractedField,
     ExtractionWarning,
@@ -24,6 +24,7 @@ __all__ = [
     "Document",
     "ProcessingJob",
     "WorkspaceIndexRevision",
+    "StoredFile",
     "Page",
     "ExtractedField",
     "TableExtraction",

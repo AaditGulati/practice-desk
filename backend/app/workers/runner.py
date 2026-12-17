@@ -26,12 +26,19 @@ def _stop(*_args) -> None:
     logger.info("Worker shutting down…")
 
 
-def run_forever(worker_id: str | None = None) -> None:
+def stop() -> None:
+    _stop()
+
+
+def run_forever(worker_id: str | None = None, install_signal_handlers: bool = True) -> None:
+    global _running
+    _running = True
     setup_logging()
     wid = worker_id or settings.WORKER_ID or f"worker-{uuid.uuid4().hex[:8]}"
     logger.info("Worker %s starting (poll=%ss)", wid, settings.WORKER_POLL_SECONDS)
-    signal.signal(signal.SIGINT, _stop)
-    signal.signal(signal.SIGTERM, _stop)
+    if install_signal_handlers:
+        signal.signal(signal.SIGINT, _stop)
+        signal.signal(signal.SIGTERM, _stop)
 
     while _running:
         db = SessionLocal()

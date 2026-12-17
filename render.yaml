@@ -1,0 +1,29 @@
+# Render Blueprint: one free web service (API + SPA + embedded worker) backed by an external Postgres (e.g. Neon).
+services:
+  - type: web
+    name: practice-desk
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_PASSWORD
+        value: PracticeDesk-Demo-2026
+      - key: SEED_DEMO_ON_START
+        value: "true"
+      - key: STORAGE_BACKEND
+        value: database
+      - key: EMBEDDED_WORKER
+        value: "true"
+      - key: WORKER_POLL_SECONDS
+        value: "2"
+      - key: OCR_DPI
+        value: "200"

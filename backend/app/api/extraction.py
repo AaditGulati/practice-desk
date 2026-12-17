@@ -6,8 +6,7 @@ import re
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, HTTPException, Response
 from sqlalchemy import select
 
 from app.api.presenters import normalized_bbox
@@ -284,7 +283,8 @@ def page_preview(document_id: str, page_number: int, db: DbSession, user: Curren
     page = db.scalar(select(Page).where(Page.document_id == document_id, Page.page_number == page_number))
     if not page or not page.preview_storage_key:
         raise HTTPException(status_code=404, detail="Preview not available")
-    path = storage_service.absolute_path(page.preview_storage_key)
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail="Preview file missing")
-    return FileResponse(path, media_type="image/png")
+    try:
+        data = storage_service.read_bytes(page.preview_storage_key)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Preview file missing") from None
+    return Response(content=data, media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})

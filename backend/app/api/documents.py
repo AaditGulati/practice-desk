@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from typing import List, Optional
+from urllib.parse import quote
 
-from fastapi import APIRouter, File, HTTPException, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, File, HTTPException, Response, UploadFile, status
 from sqlalchemy import select
 
 from app.auth.deps import CurrentUser, DbSession
@@ -111,13 +111,14 @@ def download_original(document_id: str, db: DbSession, user: CurrentUser):
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
     authz.require_client_access(db, user, doc.firm_id, doc.client_workspace_id)
-    path = storage_service.absolute_path(doc.storage_key)
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail="File missing on disk")
-    return FileResponse(
-        path,
+    try:
+        data = storage_service.read_bytes(doc.storage_key)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Stored file missing") from None
+    return Response(
+        content=data,
         media_type=doc.content_type,
-        filename=doc.original_filename,
+        headers={"Content-Disposition": f"attachment; filename*=utf-8''{quote(doc.original_filename)}"},
     )
 
 

@@ -227,7 +227,12 @@ def main() -> int:
         check("corrupted PDF failed at extraction", corrupted["status"] == "failed" and corrupted["failure_stage"] == "extraction",
               f"{corrupted['status']} / {corrupted['failure_stage']} / {corrupted.get('error_message')}")
 
-    synth = odocs["synthetic_harbor_invoice.pdf"]
+    synth = odocs.get("synthetic_harbor_invoice.pdf")
+    if synth is None:
+        synth_path = ROOT / "evaluation" / "evidence" / "synthetic_harbor_invoice.pdf"
+        r = owner_a.post(f"/api/firms/{firm_a}/clients/{ocr_lab}/documents",
+                         files=[("files", (synth_path.name, synth_path.read_bytes(), "application/pdf"))])
+        synth = wait_status(owner_a, r.json()["documents"][0]["id"], {"ready", "failed"})
     inj = owner_a.post("/api/admin/test/fail-inject", json={"document_id": synth["id"], "failure_stage": "indexing"})
     after = owner_a.get(f"/api/documents/{synth['id']}").json()
     check("failure injection marks indexing failure", inj.status_code == 200 and after["status"] == "failed" and after["failure_stage"] == "indexing", f"{after['status']} / {after['failure_stage']}")

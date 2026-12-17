@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -22,8 +23,25 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     setup_logging()
-    storage_service.storage_root()
+    if settings.STORAGE_BACKEND == "local":
+        storage_service.storage_root()
+    worker_thread = None
+    if settings.EMBEDDED_WORKER:
+        from app.workers import runner
+
+        worker_thread = threading.Thread(
+            target=runner.run_forever,
+            kwargs={"worker_id": settings.WORKER_ID or "embedded-worker", "install_signal_handlers": False},
+            name="embedded-worker",
+            daemon=True,
+        )
+        worker_thread.start()
     yield
+    if worker_thread is not None:
+        from app.workers import runner
+
+        runner.stop()
+        worker_thread.join(timeout=10)
 
 
 app = FastAPI(title="Practice Desk", version="0.1.0", lifespan=lifespan)

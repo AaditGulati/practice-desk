@@ -14,7 +14,7 @@ Last updated: 2026-12-17. Every result here was executed and observed locally (W
 | M05 Frontend and User Workflows | Completed |
 | M06 Testing and Security | Completed |
 | M07 System Design Documentation | Completed |
-| M08 Deployment and Submission | Partial: Docker build, public repository and live URL not done |
+| M08 Deployment and Submission | Partial: public GitHub done; live Render+Neon URL pending operator paste of DATABASE_URL |
 
 Final verification run (2026-12-17):
 
@@ -129,12 +129,10 @@ Final verification run (2026-12-17):
 ## M08 — Deployment and Submission — Partial
 
 - **Implemented:** multi-stage `Dockerfile`, compose (Postgres, API with migrations, worker), `.dockerignore`, `.env.example`, README, seed/import/smoke/reprocess scripts, `.gitignore` excluding secrets, storage, fixtures and the assignment materials.
-- **Tests and results:** local non-Docker stack verified end to end. Local git repository created on branch `main`; staged content scanned for secrets (none found).
+- **Tests and results:** local non-Docker stack verified end to end. Public repo: https://github.com/AaditGulati/practice-desk. Hosted mode (database file storage + embedded worker) verified locally: migrations, seed, fixture import, 14 Ready / 1 Failed, smoke **53/53** on that stack.
 - **Not done:**
-  - Docker build (Docker not installed).
-  - GitHub publish (needs the candidate's authorisation).
-  - Live deployment (needs hosting credentials).
-  - No deployment URL is claimed.
+  - Docker image build on this machine (Docker not installed; left out of this pass by request).
+  - Live Render URL until a Neon `DATABASE_URL` is pasted in the Render Blueprint.
 - **Acceptance:** public repository and live demo pending candidate action.
 
 ## Remaining human actions

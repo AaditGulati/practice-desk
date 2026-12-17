@@ -8,7 +8,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from app.core.config import get_settings
+from app.core.config import get_settings, normalize_database_url
 from app.core.database import Base
 import app.models  # noqa: F401 — register models
 
@@ -19,7 +19,7 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 settings = get_settings()
-db_url = os.environ.get("DATABASE_URL") or settings.DATABASE_URL
+db_url = normalize_database_url(os.environ.get("DATABASE_URL") or settings.DATABASE_URL)
 config.set_main_option("sqlalchemy.url", db_url)
 
 
