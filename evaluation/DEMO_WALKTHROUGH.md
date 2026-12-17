@@ -8,7 +8,7 @@
 4. `npm run dev` in `frontend/`  
 5. Seed + import fixtures (see README)
 
-All demo accounts use the password printed by `scripts/seed_demo.py` (set `DEMO_PASSWORD` in `.env` to choose it).
+All demo accounts use the password printed by `scripts/seed_demo.py` (set `DEMO_PASSWORD` in `.env` to choose it). The Render live demo uses `PracticeDesk-Demo-2026` (see README).
 
 ## Scenario A — Extraction
 
