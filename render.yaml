@@ -4,7 +4,7 @@ services:
     name: practice-desk
     runtime: docker
     plan: free
-    region: singapore
+    region: oregon
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     autoDeploy: true
